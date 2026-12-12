@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二手车市场 - 汽车之家</title>
+<meta name="description" content="二手车市场：按品牌、价格、年份、里程、城市与车况筛选在售车源。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d81e06'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white'>车</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collector.css">
+</head>
+<body data-page="used">
+<div id="siteHeader"></div>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">首页</a><span>/</span><span>二手车</span></div>
+    <h1>二手车市场</h1>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="used-layout">
+    <aside class="filters">
+      <div class="filter-block">
+        <h4>品牌 <button id="ufReset">重置条件</button></h4>
+        <div class="filter-opts" id="ufBrands"></div>
+      </div>
+      <div class="filter-block">
+        <h4>价格</h4>
+        <div class="filter-opts" id="ufPrices"></div>
+      </div>
+      <div class="filter-block">
+        <h4>上牌年份</h4>
+        <div class="filter-opts" id="ufYears"></div>
+      </div>
+      <div class="filter-block">
+        <h4>行驶里程</h4>
+        <div class="filter-opts" id="ufMileage"></div>
+      </div>
+      <div class="filter-block">
+        <h4>所在城市</h4>
+        <div class="filter-opts" id="ufCities"></div>
+      </div>
+      <div class="filter-block">
+        <h4>车况等级</h4>
+        <div class="filter-opts" id="ufGrades"></div>
+      </div>
+      <div class="filter-block">
+        <h4>车源类型</h4>
+        <div class="filter-opts"><button class="chip" id="ufCert">只看官方认证</button></div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="results-bar">
+        <div class="results-count" id="usedCount"></div>
+        <div class="sorts" id="usedSorts"></div>
+      </div>
+      <div class="used-grid" id="usedResults"></div>
+    </section>
+  </div>
+</main>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

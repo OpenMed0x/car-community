@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>资讯 - 汽车之家</title>
+<meta name="description" content="汽车行业数据、新车上市、购车导购与用车知识。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d81e06'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white'>车</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collector.css">
+</head>
+<body data-page="news">
+<div id="siteHeader"></div>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">首页</a><span>/</span><span>资讯</span></div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <h1>最新资讯</h1>
+      <span style="font-size:12px;color:#9aa1ac" id="newsCount"></span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="news-page">
+    <div>
+      <div class="news-cats" id="newsCats"></div>
+      <div class="news-cards" id="newsCards"></div>
+    </div>
+    <aside>
+      <div class="side-panel">
+        <h3>热门阅读</h3>
+        <ul class="hot-list" id="hotNews"></ul>
+      </div>
+      <div class="side-panel">
+        <h3>销量榜</h3>
+        <div id="hotCarsSide"></div>
+        <a class="btn btn-ghost btn-block btn-sm" href="cars.html?sort=sales" style="margin-top:10px">完整榜单</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

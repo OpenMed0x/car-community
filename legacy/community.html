@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术社区 - 全球跑车与古董车发烧友聚集地</title>
+<meta name="description" content="全球跑车与古董车技术社区：发动机、底盘、材料、修复工艺与赛事档案的深度讨论。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d81e06'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white'>车</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collector.css">
+</head>
+<body data-page="community">
+<div id="siteHeader"></div>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">首页</a><span>/</span><span>技术社区</span></div>
+    <h1>技术社区</h1>
+    <p class="page-sub">全球跑车与古董车技术发烧友聚集地。拆发动机、看底盘、读档案，也聊那些还没定论的问题。</p>
+  </div>
+</div>
+
+<main class="wrap community-page">
+  <div class="comm-hero">
+    <div>
+      <h2>这里只聊真问题</h2>
+      <p>从战前铝制车身到混动 hypercar，把结构、材料与工艺拆开来讲。欢迎带上图纸和数据。</p>
+    </div>
+    <button class="btn btn-primary" id="cmPostBtn">发起讨论</button>
+  </div>
+
+  <div class="comm-layout">
+    <section class="comm-main">
+      <div class="comm-bar">
+        <div class="chip-group" id="cmCats"></div>
+        <div class="comm-bar-right">
+          <div class="comm-sorts" id="cmSorts"></div>
+          <input id="cmSearch" class="comm-search" type="search" placeholder="搜索话题" aria-label="搜索话题">
+        </div>
+      </div>
+      <div class="comm-count" id="cmCount"></div>
+      <div class="topic-list" id="cmTopics"></div>
+    </section>
+
+    <aside class="comm-side">
+      <div class="panel">
+        <div class="panel-head"><h3>社区概览</h3></div>
+        <div class="panel-body" id="cmStats"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>热门话题 <span>近 30 天</span></h3></div>
+        <div class="panel-body comm-rank" id="cmHot"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>活跃研究者</h3></div>
+        <div class="panel-body comm-rank" id="cmActive"></div>
+      </div>
+      <a class="comm-research-entry" href="research.html">
+        <div class="tool-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20"/></svg>
+        </div>
+        <div><b>技术档案库</b><span>按年代、产地与结构类型索引的专题研究</span></div>
+        <em>进入 →</em>
+      </a>
+    </aside>
+  </div>
+</main>
+
+<div class="modal-mask" id="cmPostMask">
+  <div class="modal" style="width:min(560px,calc(100% - 32px))">
+    <div class="modal-head"><h3>发起讨论</h3><button type="button" data-close aria-label="关闭">×</button></div>
+    <form class="modal-body" id="cmPostForm">
+      <label class="field"><span>标题</span><input id="poTitle" maxlength="80" placeholder="写一个明确的标题" required></label>
+      <label class="field"><span>分类</span><select id="poCat"></select></label>
+      <label class="field"><span>你的称呼</span><input id="poAuthor" maxlength="20" placeholder="例如：车辙档案" required></label>
+      <label class="field"><span>摘要</span><textarea id="poSummary" rows="2" maxlength="140" placeholder="一句话说明你想讨论什么"></textarea></label>
+      <label class="field"><span>正文</span><textarea id="poBody" rows="6" placeholder="写下你的观点、资料或问题"></textarea></label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>取消</button>
+        <button type="submit" class="btn btn-primary">发布话题</button>
+      </div>
+      <p class="field-hint">演示站点：话题保存在当前浏览器本地，不会上传到服务器。</p>
+    </form>
+  </div>
+</div>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

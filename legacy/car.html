@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>车型详情 - 汽车之家</title>
+<meta name="description" content="车型报价、参数配置、在售版本、车主口碑与竞品对比。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d81e06'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white'>车</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collector.css">
+</head>
+<body data-page="car">
+<div id="siteHeader"></div>
+
+<section class="detail-top">
+  <div class="wrap">
+    <div class="detail-grid">
+      <div class="gallery">
+        <div class="main" id="mainArt"></div>
+        <span class="g-badge" id="gBadge"></span>
+        <span class="g-count" id="gCount"></span>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+
+      <div class="detail-info">
+        <h1 id="dTitle"></h1>
+        <div class="detail-sub" id="dPills"></div>
+
+        <div class="price-box">
+          <div class="big" id="dPrice"></div>
+          <div class="note" id="dPriceNote"></div>
+          <div class="acts">
+            <button class="btn btn-primary" data-inquiry>获取底价</button>
+            <button class="btn btn-ghost" id="testDrive">预约试驾</button>
+            <button class="btn btn-ghost" id="favBig" style="flex:0 0 46px;padding:0" title="关注" aria-label="关注">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 000-7.8z"/></svg>
+            </button>
+            <button class="btn btn-ghost" id="cmpBig" style="flex:0 0 88px;padding:0">加入对比</button>
+          </div>
+        </div>
+
+        <div class="score-row">
+          <div class="score-big" style="text-align:center">
+            <b id="dScore"></b>
+            <span>用户口碑评分</span>
+          </div>
+          <div class="score-bars" id="dDims"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="detail-body">
+    <div>
+      <section class="panel">
+        <div class="panel-head">
+          <h3>在售车型<span>共 4 个配置</span></h3>
+          <span style="font-size:12px;color:#9aa1ac">价格以当地经销商为准</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="trim-table">
+            <thead>
+              <tr><th>车型</th><th>指导价</th><th>驱动形式</th><th>最大功率</th><th>纯电续航</th><th>操作</th></tr>
+            </thead>
+            <tbody id="trimBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h3>参数配置<span>核心参数</span></h3></div>
+        <div style="overflow-x:auto">
+          <table class="spec-table"><tbody id="specBody"></tbody></table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>车主口碑<span id="reviewCount"></span></h3>
+          <span style="font-size:12px;color:#d81e06">我要写口碑 →</span>
+        </div>
+        <div class="panel-body">
+          <div class="rate-summary">
+            <div class="big" style="text-align:center">
+              <b id="dScore2" style="font-family:var(--num);font-size:40px"></b>
+              <div style="font-size:11px;color:#9aa1ac">综合评分</div>
+            </div>
+            <div class="rate-dims" id="dDims2"></div>
+          </div>
+          <div id="reviewList"></div>
+        </div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="side-card">
+        <div class="panel inquiry" id="inquiry" style="margin-bottom:16px">
+          <h3>获取本地底价</h3>
+          <div class="sub">提交后 3 家本地经销商会与你联系，全程免费</div>
+          <form id="inquiryForm">
+            <div class="field"><label for="iqName">称呼</label><input id="iqName" placeholder="怎么称呼你？" autocomplete="name"></div>
+            <div class="field"><label for="iqPhone">手机号</label><input id="iqPhone" type="tel" placeholder="用于接收报价短信" inputmode="numeric" autocomplete="tel"></div>
+            <div class="field">
+              <label for="iqCity">所在城市</label>
+              <select id="iqCity">
+                <option>北京</option><option>上海</option><option>广州</option><option>深圳</option>
+                <option>杭州</option><option>成都</option><option>武汉</option><option>其他城市</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" style="margin-top:4px">提交询价</button>
+            <div class="tip">提交即表示同意《隐私政策》。演示站点不会真实发送短信。</div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3 style="font-size:15px">同级竞品</h3><a href="cars.html" style="font-size:12px;color:#9aa1ac">更多 →</a></div>
+          <div class="panel-body" id="rivals" style="padding:6px 18px"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="sticky-bar" id="stickyBar">
+  <div class="wrap sticky-inner">
+    <div class="info"><b id="stickyName"></b><span id="stickyPrice"></span></div>
+    <div class="acts">
+      <button class="btn btn-ghost btn-sm" id="stickyFav">关注</button>
+      <button class="btn btn-primary btn-sm" data-inquiry>获取底价</button>
+    </div>
+  </div>
+</div>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

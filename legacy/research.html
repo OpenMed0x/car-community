@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术档案库 - 全球跑车与古董车</title>
+<meta name="description" content="技术发烧友的跑车与古董车档案库：按年代、产地与结构类型索引的深度技术专题。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d81e06'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white'>车</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collector.css">
+</head>
+<body data-page="research">
+<div id="siteHeader"></div>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">首页</a><span>/</span><a href="community.html">技术社区</a><span>/</span><span>技术档案库</span></div>
+    <h1>技术档案库</h1>
+    <p class="page-sub">给技术发烧友看的专题档案：按年代、产地与结构类型索引，把散落的资料整理成可以读的研究。</p>
+  </div>
+</div>
+
+<main class="wrap research-page">
+  <div class="research-bar">
+    <div class="research-filters">
+      <div class="filter-line"><span>类型</span><div class="chip-group" id="rsTypes"></div></div>
+      <div class="filter-line"><span>年代</span><div class="chip-group" id="rsEras"></div></div>
+      <div class="filter-line"><span>产地</span><div class="chip-group" id="rsCountries"></div></div>
+    </div>
+    <div class="research-search-row">
+      <input id="rsSearch" class="comm-search" type="search" placeholder="搜索专题标题或关键词" aria-label="搜索专题">
+      <span id="rsCount"></span>
+    </div>
+  </div>
+  <div class="research-grid" id="rsGrid"></div>
+</main>
+
+<div class="modal-mask" id="rsMask">
+  <div class="modal" style="width:min(720px,calc(100% - 32px))">
+    <div class="modal-head"><h3 id="rsTitle"></h3><button type="button" data-close aria-label="关闭">×</button></div>
+    <div class="modal-body" id="rsDetail" style="max-height:70vh;overflow:auto"></div>
+  </div>
+</div>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

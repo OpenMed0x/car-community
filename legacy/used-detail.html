@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二手车详情 - 汽车之家</title>
+<meta name="description" content="二手车车源详情：车况报告、价格分析、经销商信息与预约看车。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d81e06'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white'>车</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collector.css">
+</head>
+<body data-page="used-detail">
+<div id="siteHeader"></div>
+
+<section class="detail-top">
+  <div class="wrap">
+    <div class="used-detail-grid">
+      <div>
+        <div class="gallery">
+          <div class="main" id="udArt"></div>
+        </div>
+        <div class="legend-thumbs" id="udThumbs"></div>
+      </div>
+      <div class="detail-info">
+        <div class="crumbs"><a href="index.html">首页</a><span>/</span><a href="used.html">二手车</a><span>/</span><span>车源详情</span></div>
+        <h1 id="udTitle" style="font-size:26px"></h1>
+        <div class="detail-sub"><span class="pill" id="udGrade" style="background:#eaf8f1;color:#0a8f5b"></span></div>
+        <div class="detail-sub" id="udMeta"></div>
+        <div class="price-box" style="margin-top:16px">
+          <div class="big" id="udPrice"></div>
+          <div class="note" id="udSave"></div>
+          <div style="margin-top:12px;font-size:12px;color:var(--ink-3)" id="udDealer"></div>
+          <div class="acts" style="margin-top:14px">
+            <button class="btn btn-primary" type="button" onclick="document.getElementById('udForm').scrollIntoView({behavior:'smooth',block:'center'})">预约看车</button>
+            <button class="btn btn-ghost" id="udTel">查看电话</button>
+          </div>
+        </div>
+        <div class="used-facts" id="udFacts" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="detail-body">
+    <div>
+      <section class="panel">
+        <div class="panel-head"><h3>车况报告</h3><span style="font-size:12px;color:#9aa1ac">演示数据 · 非真实检测报告</span></div>
+        <div class="panel-body">
+          <div class="condition-grid" id="udCondition"></div>
+          <div class="legend-note" style="margin-top:16px">车况评级为示例数据。实际购车前建议进行第三方检测，并核验维保记录、出险记录与车辆权属。</div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h3>车辆基本信息</h3></div>
+        <div style="overflow-x:auto">
+          <table class="spec-table"><tbody id="udSpecs"></tbody></table>
+        </div>
+      </section>
+    </div>
+
+    <aside>
+      <form class="panel side-card inquiry" id="udForm" style="margin-bottom:16px">
+        <h3>预约看车</h3>
+        <div class="sub">留下联系方式，经销商会与你确认看车时间</div>
+        <div class="field"><label for="udName">称呼</label><input id="udName" placeholder="怎么称呼你？" autocomplete="name"></div>
+        <div class="field"><label for="udPhone">手机号</label><input id="udPhone" type="tel" placeholder="用于接收看车确认" inputmode="numeric" autocomplete="tel"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="udSubmit" style="margin-top:4px">提交预约</button>
+        <div class="tip">演示站点：表单不会真实提交，也不会发送短信。</div>
+      </form>
+      <div class="panel" style="padding:16px 18px">
+        <h3 style="font-size:15px;margin-bottom:8px">购车提示</h3>
+        <p style="font-size:12.5px;color:var(--ink-3);line-height:1.8">核实车辆产权与抵押情况；对比新车指导价与当前市场价；注意新能源车型的三电质保是否随车转移。</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="section-head" style="margin:8px 0 16px">
+    <div><h2 style="font-size:20px">相似车源</h2><div class="sub">同品牌或相近价格的在售车源</div></div>
+    <a class="more" href="used.html">全部车源 →</a>
+  </div>
+  <div class="used-grid" id="udSimilar"></div>
+</main>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

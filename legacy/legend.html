@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>藏品详情 - 汽车之家</title>
+<meta name="description" content="古董车与超跑藏品详情：故事、参数、拍卖参考价与同类藏品。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d81e06'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white'>车</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collector.css">
+</head>
+<body data-page="legend">
+<div id="siteHeader"></div>
+
+<section class="legend-detail-top">
+  <div class="wrap">
+    <div class="legend-detail-grid">
+      <div>
+        <div class="legend-main-art" id="lgArt"></div>
+        <div class="legend-thumbs" id="lgThumbs"></div>
+      </div>
+      <div class="legend-info" id="lgInfo">
+        <div class="crumbs"><a href="index.html">首页</a><span>/</span><a id="lgBack" href="classic.html">典藏展厅</a></div>
+        <h1 id="lgTitle"></h1>
+        <div class="sub" id="lgSub"></div>
+        <div class="big-price" id="lgPrice"></div>
+        <div class="price-note" id="lgPriceNote"></div>
+        <div class="legend-spec-grid" id="lgSpecs"></div>
+        <div style="display:flex;gap:10px;margin-top:20px">
+          <button class="btn btn-primary" id="lgConsult">咨询报价 / 拍卖</button>
+          <button class="btn btn-ghost" id="lgFav">加入关注</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="legend-body">
+    <div>
+      <section class="panel">
+        <div class="panel-head"><h3>车型故事</h3><span style="font-size:12px;color:#9aa1ac">HERITAGE</span></div>
+        <div class="panel-body story-text" id="lgStory"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h3>核心参数</h3></div>
+        <div style="overflow-x:auto">
+          <table class="spec-table"><tbody id="lgSpecTable"></tbody></table>
+        </div>
+      </section>
+    </div>
+    <aside>
+      <div class="panel side-card" style="padding:18px">
+        <h3 style="font-size:15px;margin-bottom:10px">收藏提示</h3>
+        <p style="font-size:12.5px;color:var(--ink-3);line-height:1.8">古董车与限量超跑的价值高度依赖历史档案、原始零件、事故记录与赛事履历。购买前建议委托专业机构进行车况鉴定，并核实车辆身份与所有权文件。</p>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line-2);font-size:12px;color:var(--ink-4)">本站为演示项目，以上价格为示例数据，不构成交易建议。</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="section-head" style="margin:8px 0 16px">
+    <div><h2 style="font-size:20px">同类藏品</h2><div class="sub">看看同一年代 / 产地的其他经典</div></div>
+  </div>
+  <div class="legend-grid" id="lgSimilar"></div>
+</main>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  // 详情页按来源切换面包屑与配色
+  document.addEventListener('DOMContentLoaded', function () {
+    var q = new URLSearchParams(location.search);
+    var isSuper = q.get('type') === 'super';
+    var back = document.getElementById('lgBack');
+    back.href = isSuper ? 'supercar.html' : 'classic.html';
+    back.textContent = isSuper ? '超跑天梯榜' : '典藏展厅';
+    document.getElementById('lgInfo').classList.toggle('big-super', isSuper);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汽车之家 · 全球典藏、超跑与二手车</title>
+<meta name="description" content="全球跑车与古董车技术发烧友聚集地：技术档案、修复讨论、藏品研究，另有在售车型与认证二手车。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='2' fill='%23ff4a3a'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white'>车</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collector.css">
+</head>
+<body data-page="home">
+<div id="siteHeader"></div>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="slider" id="slider"></div>
+        <aside class="hero-side">
+          <div class="find-car card">
+            <h3>快速找车</h3>
+            <div class="find-row">
+              <div class="lbl">预算</div>
+              <div class="chip-group" id="findPrice"></div>
+            </div>
+            <div class="find-row">
+              <div class="lbl">车型</div>
+              <div class="chip-group" id="findLevel"></div>
+            </div>
+            <div class="find-row">
+              <div class="lbl">能源</div>
+              <div class="chip-group" id="findEnergy"></div>
+            </div>
+            <button class="btn btn-primary btn-block" id="findGo">开始找车</button>
+          </div>
+          <div class="rank-card card">
+            <h3>销量排行榜 <a href="cars.html?sort=sales">更多 →</a></h3>
+            <div id="rankList"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 品牌 -->
+  <section class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>品牌馆</h2>
+          <div class="sub">按品牌浏览在售车型，共收录 18 个主流品牌</div>
+        </div>
+        <a class="more" href="cars.html">全部品牌 →</a>
+      </div>
+      <div class="brand-wall" id="brandWall"></div>
+    </div>
+  </section>
+
+  <!-- 全球典藏 -->
+  <section class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>全球典藏</h2>
+          <div class="sub">从战前经典到限量 hypercar，读懂汽车工业最璀璨的那一页</div>
+        </div>
+        <a class="more" href="supercar.html">超跑天梯榜 →</a>
+      </div>
+      <div class="discovery-grid" id="discoveryCards"></div>
+      <a class="comm-banner" href="community.html">
+        <span class="comm-banner-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3.5-.7L3 21l1.8-4.5A8.4 8.4 0 013.6 11.5 8.4 8.4 0 0112 3.1a8.4 8.4 0 019 8.4z"/><path d="M8 11h8M8 14h5"/></svg>
+        </span>
+        <span class="comm-banner-text"><b>技术社区 · 全球跑车与古董车发烧友聚集地</b><span>发动机、底盘、材料与修复工艺，和同好一起把每一处细节聊透</span></span>
+        <em>进入社区 →</em>
+      </a>
+    </div>
+  </section>
+
+  <!-- 热门车型 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>热门车型</h2>
+          <div class="sub">基于近 30 天用户浏览与询价热度综合排序</div>
+        </div>
+        <div class="tabs" id="hotTabs">
+          <button class="tab on" data-f="">全部</button>
+          <button class="tab" data-f="轿车">轿车</button>
+          <button class="tab" data-f="SUV">SUV</button>
+          <button class="tab" data-f="MPV">MPV</button>
+          <button class="tab" data-f="新能源">新能源</button>
+        </div>
+      </div>
+      <div class="car-grid" id="hotCars"></div>
+      <div style="text-align:center;margin-top:26px">
+        <a class="btn btn-ghost" href="cars.html" style="height:42px;padding:0 28px">查看全部 30 款车型 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新能源专区 -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="ev-band">
+        <div>
+          <h2>新能源专区</h2>
+          <p>纯电、插混、增程一站对比。看续航、看补能、看真实能耗，帮你判断哪种动力形式更适合自己的用车场景。</p>
+          <div class="ev-stats">
+            <div><b>58.3%</b><span>11 月新能源渗透率</span></div>
+            <div><b>132万</b><span>新能源月零售量</span></div>
+            <div><b>30+</b><span>在售新能源车型</span></div>
+          </div>
+          <a class="btn btn-primary" href="cars.html?energy=纯电" style="margin-top:22px">进入新能源车型库</a>
+        </div>
+        <div class="ev-list" id="evList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>最新资讯</h2>
+          <div class="sub">行业数据、新车上市、购车导购与用车知识</div>
+        </div>
+        <a class="more" href="news.html">全部资讯 →</a>
+      </div>
+      <div class="news-layout">
+        <div id="newsHero"></div>
+        <div class="news-list" id="newsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 口碑 -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>真实口碑</h2>
+          <div class="sub">来自车主的提车、用车与踩坑记录</div>
+        </div>
+        <a class="more" href="cars.html?sort=score">按口碑评分选车 →</a>
+      </div>
+      <div class="review-grid" id="reviewGrid"></div>
+    </div>
+  </section>
+
+  <!-- 二手车精选 -->
+  <section class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>二手车精选</h2>
+          <div class="sub">官方认证车源，车况透明，支持第三方检测</div>
+        </div>
+        <a class="more" href="used.html">全部车源 →</a>
+      </div>
+      <div class="used-preview" id="usedPreview"></div>
+    </div>
+  </section>
+
+  <!-- 工具 -->
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>购车工具</h2>
+          <div class="sub">把预算算清楚，再做决定</div>
+        </div>
+        <a class="more" href="tools.html">全部工具 →</a>
+      </div>
+      <div class="tool-grid">
+        <div class="tool-card">
+          <div class="tool-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h3M8 16h3M15 12v5"/></svg>
+          </div>
+          <h4>二手车估值</h4>
+          <p>按车龄、里程与车况估算成交价</p>
+          <a class="go" href="tools.html?tab=value">开始估值 →</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-5 4 3 6-7"/><path d="M15 8h4v4"/></svg>
+          </div>
+          <h4>车贷计算器</h4>
+          <p>首付、月供与总利息一次算清</p>
+          <a class="go" href="tools.html?tab=loan">开始计算 →</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M6 7h12M6 17h12"/><circle cx="6" cy="7" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+          </div>
+          <h4>VIN 解析</h4>
+          <p>17 位车架号查厂商与出厂年份</p>
+          <a class="go" href="tools.html?tab=vin">立即解析 →</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          </div>
+          <h4>保值率排行</h4>
+          <p>三年保值率 TOP12，换车少亏钱</p>
+          <a class="go" href="tools.html?tab=retention">查看排行 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

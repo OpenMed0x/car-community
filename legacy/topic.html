@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>话题详情 - 技术社区</title>
+<meta name="description" content="全球跑车与古董车技术社区的话题详情与深度讨论。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d81e06'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white'>车</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collector.css">
+</head>
+<body data-page="topic">
+<div id="siteHeader"></div>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">首页</a><span>/</span><a href="community.html">技术社区</a><span>/</span><span>话题详情</span></div>
+    <h1>话题详情</h1>
+  </div>
+</div>
+
+<main class="wrap topic-page">
+  <div class="topic-layout">
+    <section class="topic-main">
+      <div class="panel topic-post" id="tpPost"></div>
+      <div class="panel">
+        <div class="panel-head"><h3>讨论回复 <span id="tpReplyCount"></span></h3></div>
+        <div class="panel-body"><div class="reply-list" id="tpReplies"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>参与讨论</h3></div>
+        <form class="panel-body" id="tpReplyForm">
+          <label class="field"><span>你的称呼</span><input id="rpName" maxlength="20" placeholder="例如：车辙档案"></label>
+          <label class="field"><span>回复内容</span><textarea id="rpContent" rows="4" placeholder="写下你的看法或补充资料"></textarea></label>
+          <button class="btn btn-primary" type="submit">发表回复</button>
+          <p class="field-hint">演示站点：回复与点赞保存在当前浏览器本地。</p>
+        </form>
+      </div>
+    </section>
+
+    <aside class="topic-side">
+      <div class="panel">
+        <div class="panel-head"><h3>话题数据</h3></div>
+        <div class="panel-body" id="tpStats"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>相关话题</h3></div>
+        <div class="panel-body comm-rank" id="tpRelated"></div>
+      </div>
+      <a class="btn btn-ghost btn-block" href="community.html">返回讨论广场</a>
+    </aside>
+  </div>
+</main>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+/* =========================================================
+   曲轴箱 CRANKCASE · 机械语汇层
+   最后加载：图纸角标、尺寸线、编号导航、仪表刻度、等宽标注
+   ========================================================= */
+
+/* ---------- 字型：标题与标注走等宽，中文自动回落到黑体 ---------- */
+h1, h2, h3, h4, h5, .num, .eyebrow, .logo-text b, .logo-text span,
+.page-sub, .section-head .sub, .section-head .more, .crumbs,
+.tag, .chip, .cat, .cert, .date, .meta, .ms, .lbl, .kv, .foot, .tip {
+  font-family: var(--mono);
+}
+
+h1, h2, h3, .logo-text b { font-weight: 600; }
+
+/* 数值一律等宽对齐 */
+.num, .car-price, .rank-price, .price-box .big, .score-big b, .val-price,
+.ret-val, .ev-stats b, .loan-stat b, .s-meta div b, .stat-grid b, .score-line em,
+.msg-meta, .score-bar .num, .k, .rank-no {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ---------- 顶部状态条 ---------- */
+.topbar {
+  height: 30px;
+  background: #06070a;
+  border-bottom: 1px solid #191d21;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  color: var(--ink-4);
+}
+.topbar a { color: var(--ink-3); letter-spacing: .06em; }
+.topbar a:hover { color: var(--orange); }
+.topbar .city {
+  color: var(--cyan);
+  font-family: var(--mono);
+}
+.topbar .city::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+.topbar .hot-tag {
+  background: transparent;
+  color: var(--orange);
+  border: 1px solid rgba(255, 106, 26, .45);
+  border-radius: 0;
+  padding: 1px 6px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .14em;
+}
+.topbar .dot { background: #33383f; border-radius: 0; width: 1px; height: 11px; }
+
+/* ---------- 主头部 ---------- */
+.header {
+  background: rgba(10, 11, 13, .94);
+  border-bottom: 1px solid #23272d;
+  backdrop-filter: blur(8px);
+}
+.header-main { position: relative; }
+
+/* 头部下沿的刻度线 */
+.header::after {
+  content: '';
+  display: block;
+  height: 3px;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 106, 26, .55) 0 1px, transparent 1px 8px);
+  opacity: .45;
+}
+
+.logo-mark {
+  border-radius: 0;
+  background: linear-gradient(150deg, #262c33 0%, #0d0f12 100%);
+  border: 1px solid #3b424a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05), inset 0 1px 0 rgba(255, 255, 255, .07);
+  color: var(--orange);
+}
+.logo-mark svg { stroke: currentColor; }
+.logo-text b {
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: .22em;
+  font-weight: 700;
+}
+.logo-text span {
+  font-family: var(--mono);
+  color: var(--ink-4);
+  letter-spacing: .3em;
+  font-size: 8px;
+  font-weight: 500;
+}
+
+/* 导航：编号 + 短下划线 */
+.nav { counter-reset: navnum; }
+.nav a {
+  counter-increment: navnum;
+  position: relative;
+  padding: 8px 9px;
+  color: #a9a6a0;
+  letter-spacing: .05em;
+  transition: color .14s, background .14s;
+}
+.nav a::before {
+  content: counter(navnum, decimal-leading-zero);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: .08em;
+  color: #5c5f64;
+  margin-right: 5px;
+  vertical-align: .32em;
+  transition: color .14s;
+}
+.nav a:hover { background: rgba(255, 255, 255, .03); color: #fff; }
+.nav a:hover::before { color: var(--cyan); }
+.nav a.active { color: var(--orange); font-weight: 600; }
+.nav a.active::before { color: var(--orange); }
+.nav a.active::after {
+  width: 100%;
+  height: 2px;
+  background: var(--orange);
+  box-shadow: 0 0 8px rgba(255, 106, 26, .7);
+}
+
+/* 搜索框：像仪表读数窗 */
+.search input {
+  height: 34px;
+  border: 1px solid #2c3138;
+  border-radius: 0;
+  background: #0b0d10;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+.search input::placeholder { color: #575a60; letter-spacing: .04em; }
+.search input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 1px rgba(255, 106, 26, .22); }
+.search button { color: var(--ink-3); }
+.search button:hover { color: var(--orange); }
+
+/* ---------- 按钮：方角 + 等宽 + 警示橙 ---------- */
+.btn {
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  font-weight: 600;
+  transition: background .14s, border-color .14s, color .14s, transform .1s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: var(--orange);
+  border: 1px solid var(--orange);
+  color: #12100e;
+}
+.btn-primary:hover { background: #ff7d38; border-color: #ff7d38; color: #12100e; }
+.btn-ghost { background: transparent; border: 1px solid #343a42; color: var(--ink-2); }
+.btn-ghost:hover { background: rgba(79, 195, 206, .07); border-color: var(--cyan); color: #eafcfe; }
+.btn-line { border-radius: 0; }
+.btn-sm { border-radius: 0; height: 28px; font-size: 11px; }
+
+/* ---------- 章节标题：尺寸线 ---------- */
+.section-head {
+  position: relative;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 13px;
+}
+.section-head h2 {
+  font-family: var(--mono);
+  font-size: 21px;
+  letter-spacing: .04em;
+}
+.section-head h2::before {
+  content: '//';
+  color: var(--orange);
+  font-size: .74em;
+  margin-right: 9px;
+  letter-spacing: 0;
+  vertical-align: .08em;
+}
+.section-head .sub {
+  font-family: var(--mono);
+  color: var(--cyan);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.section-head .more { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; }
+.section-head .more:hover { color: var(--orange); }
+
+/* ---------- 卡片：四角图纸角标（纯 background 实现，不占伪元素） ---------- */
+.card, .panel, .car-card, .legend-card, .used-card, .news-card, .research-card,
+.article, .tool-card, .rank-card, .side-panel, .filters, .tool-form-panel,
+.tool-result-panel, .topic-item, .val-cmp, .comm-bar, .discovery-card,
+.tool-tabs, .loan-stat, .condition-item, .ai-pane, .empty, .run-item, .hist-item {
+  --bk: rgba(255, 255, 255, .13);
+  position: relative;
+  background-image:
+    linear-gradient(var(--bk), var(--bk)), linear-gradient(var(--bk), var(--bk)),
+    linear-gradient(var(--bk), var(--bk)), linear-gradient(var(--bk), var(--bk)),
+    linear-gradient(var(--bk), var(--bk)), linear-gradient(var(--bk), var(--bk)),
+    linear-gradient(var(--bk), var(--bk)), linear-gradient(var(--bk), var(--bk));
+  background-size:
+    9px 1px, 1px 9px, 9px 1px, 1px 9px,
+    9px 1px, 1px 9px, 9px 1px, 1px 9px;
+  background-position:
+    left top, left top, right top, right top,
+    left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat;
+  border-radius: 0;
+  transition: border-color .16s, transform .16s;
+}
+.car-card:hover, .legend-card:hover, .used-card:hover, .news-card:hover,
+.research-card:hover, .topic-item:hover, .tool-card:hover, .discovery-card:hover {
+  --bk: rgba(255, 106, 26, .8);
+  border-color: rgba(255, 106, 26, .45);
+  transform: translateY(-2px);
+}
+/* 内部再有卡片时不要再套一层角标 */
+.card .card, .panel .card, .car-card .card { --bk: transparent; }
+
+/* 卡片标题 */
+.panel-head h3 { font-family: var(--mono); font-size: 14px; letter-spacing: .04em; }
+.panel-head { border-bottom: 1px dashed var(--line); }
+
+/* ---------- 表格：剖面清单 ---------- */
+.rank-table th, .data-table th, .trim-table th, .cmp-table th, .spec-table th {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--ink-4);
+  font-weight: 500;
+  text-transform: uppercase;
+  border-bottom: 1px solid #2e333a;
+}
+.rank-table td, .data-table td, .trim-table td, .cmp-table td, .spec-table td {
+  border-bottom: 1px dashed rgba(255, 255, 255, .055);
+  font-variant-numeric: tabular-nums;
+}
+.rank-table tr:last-child td, .data-table tr:last-child td { border-bottom: 0; }
+.rank-table tbody tr:hover td, .data-table tbody tr:hover td { background: rgba(255, 106, 26, .04); }
+
+/* ---------- 标签 ---------- */
+.tag, .chip, .cat, .cert, .badge-featured, .badge-sticky, .tag-energy, .tag-hot, .brand-badge {
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.tag-hot { background: var(--orange); color: #120f0c; }
+.eyebrow {
+  font-family: var(--mono);
+  color: var(--orange) !important;
+  letter-spacing: .16em !important;
+  font-size: 10.5px !important;
+}
+
+/* ---------- 表单控件 ---------- */
+.field input, .field select, .field textarea,
+.price-inputs input, .vin-code, .mem-form input, .mem-form textarea,
+.ai-composer textarea, .calc-btn {
+  border-radius: 0;
+  border: 1px solid #2c3138;
+  background: #0b0d10;
+  font-family: var(--mono);
+  letter-spacing: .02em;
+}
+.field input:focus, .field select:focus, .field textarea:focus,
+.price-inputs input:focus, .mem-form input:focus, .ai-composer textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 1px rgba(255, 106, 26, .2);
+}
+.field-hint, .tip, .price-note, .val-note, .loan-note, .legend-note {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .03em;
+  color: var(--ink-4);
+}
+
+/* ---------- 仪表刻度：分数条 / 保值率条 ---------- */
+.score-bar .track, .ret-bar {
+  position: relative;
+  border-radius: 0;
+  background-color: #0d0f12;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.score-bar .track::after, .ret-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, transparent 0 9px, rgba(0, 0, 0, .55) 9px 10px);
+  pointer-events: none;
+}
+.score-bar .track i, .ret-bar i { border-radius: 0; }
+
+/* 数据块：像机加工参数表 */
+.stat-grid div, .loan-stat, .val-cmp, .spec-table {
+  border-radius: 0;
+}
+.stat-grid b, .loan-stat b { font-family: var(--mono); letter-spacing: .02em; }
+
+/* ---------- 页头 ---------- */
+/* 页头是全宽色带，橙色竖条要落在内容左边界而不是视口边缘 */
+.page-head {
+  position: relative;
+  background: #0b0e11;
+  border-bottom: 1px solid #23272d;
+}
+.page-head .wrap {
+  border-left: 2px solid var(--orange);
+  padding-left: 14px;
+}
+.page-head::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-image: repeating-linear-gradient(90deg, #262b31 0 6px, transparent 6px 12px);
+}
+.page-head h1, .page-head .page-sub { font-family: var(--mono); }
+.page-sub { font-size: 11px; letter-spacing: .1em; color: var(--ink-4); }
+
+/* ---------- 图片区：细边框 + 扫描基线 ---------- */
+.car-media, .cover, .legend-main-art, .slide-art, .hero-art, .used-preview,
+.legend-thumbs img, .gallery img, .comm-banner {
+  outline: 1px solid rgba(255, 255, 255, .07);
+  outline-offset: -1px;
+}
+
+/* ---------- 页脚 ---------- */
+.footer {
+  border-top: 1px solid #23272d;
+  background: #08090b;
+}
+.footer h5 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  color: var(--ink-4);
+  text-transform: uppercase;
+}
+.footer .desc { font-size: 12px; color: var(--ink-3); line-height: 1.75; }
+.footer a { font-size: 12px; color: var(--ink-3); }
+.footer a:hover { color: var(--orange); }
+.footer-bottom {
+  border-top: 1px dashed #1e2227;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--ink-4);
+}
+
+/* ---------- AI 页：控制台 ---------- */
+.ai-shell, .ai-pane, .ai-side { border-radius: 0; }
+.ai-tabs { counter-reset: aitab; border-radius: 0; }
+.ai-tabs button {
+  counter-increment: aitab;
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.ai-tabs button::before {
+  content: counter(aitab, decimal-leading-zero) ' ';
+  color: var(--ink-4);
+  margin-right: 4px;
+}
+.ai-tabs button.on { color: var(--orange); }
+.ai-tabs button.on::before { color: var(--orange); }
+.msg-bubble { border-radius: 0; }
+.tool-row { border-radius: 0; border: 1px solid var(--line); }
+.tool-row summary, .tool-row .hd { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; }
+.tool-row pre { font-size: 11px; }
+.ai-refs .ref { border-radius: 0; font-family: var(--mono); font-size: 10.5px; }
+.think-row { border-radius: 0; }
+.ai-badge, .g-badge { border-radius: 0; font-family: var(--mono); letter-spacing: .06em; }
+.ai-suggests button { border-radius: 0; font-family: var(--mono); font-size: 11px; }
+
+/* ---------- 滚动条：细钢轨 ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a0b0d; }
+::-webkit-scrollbar-thumb { background: #2b3037; border: 2px solid #0a0b0d; }
+::-webkit-scrollbar-thumb:hover { background: #3d444d; }
+
+/* ---------- 响应式：窄屏收起导航编号 ---------- */
+@media (max-width: 1199px) {
+  .nav a::before { display: none; }
+}
+@media (max-width: 900px) {
+  .section-head h2 { font-size: 18px; }
+  .header::after { opacity: .3; }
+}
+
+/* =========================================================
+   局部：把遗留的"收藏级"暖色块改成图纸/铸铁
+   ========================================================= */
+
+/* 典藏 / 超跑入口：图纸网格 + 左侧色标，去掉暖色渐变 */
+.discovery-card {
+  border: 1px solid #2b3037;
+  background-color: #0e1114;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, .025), transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0 15px, rgba(255, 255, 255, .022) 15px 16px),
+    repeating-linear-gradient(90deg, transparent 0 15px, rgba(255, 255, 255, .022) 15px 16px);
+}
+.discovery-card.classic { border-left: 3px solid var(--cyan); }
+.discovery-card.supercar { border-left: 3px solid var(--orange); }
+.discovery-card h3 { font-family: var(--mono); letter-spacing: .02em; }
+.discovery-card .tag {
+  border-radius: 0;
+  color: var(--ink-3);
+  border-color: #333a42;
+  background: rgba(0, 0, 0, .3);
+  letter-spacing: .14em;
+}
+.discovery-card .btn { background: var(--orange); color: #12100e; border: 1px solid var(--orange); border-radius: 0; }
+.discovery-card .btn:hover { background: #ff7d38; }
+
+/* 社区横幅：平钢底 + 左橙条 */
+.comm-banner {
+  border: 1px solid #2b3037;
+  border-left: 3px solid var(--orange);
+  background-color: #0e1114;
+  background-image: repeating-linear-gradient(90deg, transparent 0 15px, rgba(255, 255, 255, .02) 15px 16px);
+}
+.comm-banner-text b { font-family: var(--mono); letter-spacing: .03em; }
+
+/* 品牌格：彩色徽标去饱和，悬停才恢复 */
+.brand-cell { border: 1px solid var(--line); border-radius: 0; }
+.brand-cell:hover { background: #14171b; }
+.brand-badge {
+  border-radius: 0;
+  filter: grayscale(1) brightness(.8);
+  transition: filter .16s;
+}
+.brand-cell:hover .brand-badge { filter: grayscale(0) brightness(1); }
+.brand-cell b { font-family: var(--mono); font-size: 12.5px; letter-spacing: .02em; }
+
+/* 选项卡：下划线式，不用实心块 */
+.tab, .tool-tabs button, .sorts button, .tool-tabs a {
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .06em;
+}
+.tab.on, .tool-tabs button.on {
+  background: rgba(255, 106, 26, .12);
+  color: var(--orange);
+  box-shadow: inset 0 -2px 0 var(--orange);
+}
+
+/* 卡片光晕改冷调 */
+.car-media .glow { background: radial-gradient(circle at 50% 118%, rgba(255, 106, 26, .16), transparent 64%); }
+.legend-card, .used-card { background-color: var(--card); }
+
+/* 排行榜名次：钢牌数字 */
+.rank-no { font-family: var(--mono); border-radius: 0; }
+
+/* =========================================================
+   主视觉：四张幻灯片统一为冷钢底 + 图纸网格
+   仅用一格光晕区分主题，不再整片暖色渐变
+   ========================================================= */
+.slide,
+.slide.s2,
+.slide.s3,
+.slide.s4 {
+  background-color: #0b0e11;
+  border: 1px solid #2b3037;
+  background-image:
+    radial-gradient(560px 320px at 80% 12%, rgba(255, 106, 26, .11), transparent 72%),
+    repeating-linear-gradient(0deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px);
+}
+.slide.s2 {
+  background-image:
+    radial-gradient(560px 320px at 80% 12%, rgba(79, 195, 206, .13), transparent 72%),
+    repeating-linear-gradient(0deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px);
+}
+.slide.s3 {
+  background-image:
+    radial-gradient(560px 320px at 80% 12%, rgba(111, 168, 200, .11), transparent 72%),
+    repeating-linear-gradient(0deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px);
+}
+.slide::after { color: rgba(255, 255, 255, .038); }
+.slide .s-tag {
+  border-radius: 0;
+  border: 1px solid rgba(255, 106, 26, .35);
+  color: var(--orange);
+  background: rgba(255, 106, 26, .06);
+  font-family: var(--mono);
+  letter-spacing: .14em;
+  font-size: 10px;
+}
+.slide h1 { font-family: var(--mono); letter-spacing: .01em; }
+.slide p { color: var(--ink-3); }
+.slide .s-meta div { border-right: 1px solid #262b31; }
+.slide .s-meta div b { color: var(--orange); }
+
+/* =========================================================
+   大色块统一：典藏/超跑/资讯/口碑头图改为图纸底板
+   暖色渐变只留一格光晕，用左侧 3px 色标区分门类
+   ========================================================= */
+.legend-hero,
+.legend-hero.hero-super,
+.ev-band,
+.news-hero {
+  border-radius: 0;
+  border: 1px solid #2b3037;
+  border-left: 3px solid var(--orange);
+  background-color: #0b0e11;
+  background-image:
+    radial-gradient(420px 260px at 84% 18%, rgba(255, 106, 26, .12), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px);
+}
+.legend-hero.hero-super {
+  border-left-color: var(--cyan);
+  background-image:
+    radial-gradient(420px 260px at 84% 18%, rgba(79, 195, 206, .13), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px);
+}
+.news-hero {
+  background-image:
+    radial-gradient(420px 260px at 86% 12%, rgba(255, 106, 26, .10), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, rgba(255, 255, 255, .022) 19px 20px);
+}
+.legend-hero h1, .ev-band h2, .news-hero h3 { font-family: var(--mono); letter-spacing: .02em; }
+
+/* 价格盒：深色钢板 + 左侧橙标，不再整块泛红 */
+.price-box {
+  border-radius: 0;
+  border: 1px solid #2b3037;
+  border-left: 3px solid var(--orange);
+  background: linear-gradient(180deg, #101317, #0c0e11);
+}
+.price-box .big { color: var(--orange); font-family: var(--mono); }
+
+/* 评分条：单色橙，不要橙到红的渐变 */
+.score-line .bar i { background: var(--orange); }
+.ev-item { border-radius: 0; background: rgba(255, 255, 255, .03); border-color: #2b3037; }
+.gallery .main, .legend-main-art { border-radius: 0; }
+.gallery .g-badge, .gallery .g-count { border-radius: 0; }
+
+/* 社区头图：去掉暖棕渐变，改成图纸底板 */
+.comm-hero, .comm-research-entry {
+  border-radius: 0;
+  border: 1px solid #2b3037;
+  border-left: 3px solid var(--orange);
+  background-color: #0b0e11;
+  background-image:
+    radial-gradient(380px 220px at 86% 18%, rgba(255, 106, 26, .10), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 19px, rgba(255, 255, 255, .02) 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, rgba(255, 255, 255, .02) 19px 20px);
+}
+.comm-hero h2 { font-family: var(--mono); letter-spacing: .02em; }
+.comm-hero p { color: var(--ink-3); }
+
+/* 头像 / 分类色块：统一成钢牌 + 橙字，不用高饱和填充 */
+.topic-avatar, .reply-avatar, .avatar, .msg-avatar, .comm-banner-icon {
+  border-radius: 0 !important;
+  background: #14171b !important;
+  border: 1px solid #333a42;
+  color: var(--orange) !important;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+.topic-item:hover .topic-avatar, .reply-item:hover .reply-avatar {
+  border-color: var(--orange);
+}
+
+/* 社区排序 / 搜索条 */
+.comm-sorts { border-radius: 0; border: 1px solid var(--line); background: #0d1013; }
+.comm-sorts button { border-radius: 0; font-family: var(--mono); font-size: 11px; }
+.comm-sorts button.on { background: rgba(255, 106, 26, .12); color: var(--orange); border-color: rgba(255, 106, 26, .45); }
+.comm-search { border-radius: 0; }

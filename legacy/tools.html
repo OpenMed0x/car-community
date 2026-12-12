@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>购车工具箱 - 汽车之家</title>
+<meta name="description" content="二手车估值、车贷计算、VIN 解析与保值率排行，四项购车工具一次搞定。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d81e06'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white'>车</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collector.css">
+</head>
+<body data-page="tools">
+<div id="siteHeader"></div>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">首页</a><span>/</span><span>购车工具</span></div>
+    <h1>购车工具箱</h1>
+    <p class="page-sub">估值、贷款、VIN、保值率——买车之前先把账算清楚。</p>
+  </div>
+</div>
+
+<main class="wrap tools-page">
+  <div class="tool-tabs" id="toolTabs" role="tablist">
+    <button class="on" data-tab="value" role="tab">二手车估值</button>
+    <button data-tab="loan" role="tab">车贷计算器</button>
+    <button data-tab="vin" role="tab">VIN 解析</button>
+    <button data-tab="retention" role="tab">保值率排行</button>
+  </div>
+
+  <!-- ============ 二手车估值 ============ -->
+  <section class="tool-panel" id="panel-value" data-panel="value">
+    <div class="tools-cols">
+      <div class="panel tool-form-panel">
+        <div class="panel-head"><h3>车辆信息 <span>填写后点击开始估值</span></h3></div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <label class="field field-wide"><span>车型</span><select id="valModel"></select></label>
+            <label class="field"><span>上牌年份</span><select id="valYear"></select></label>
+            <label class="field"><span>行驶里程（万公里）</span><input id="valMileage" type="number" min="0" max="30" step="0.1" value="3"></label>
+            <label class="field"><span>车况等级</span><select id="valGrade"><option>准新车</option><option selected>精品</option><option>良好</option></select></label>
+            <label class="field"><span>所在城市</span><select id="valCity"><option>北京</option><option>上海</option><option>广州</option><option>深圳</option><option>杭州</option><option>成都</option><option>武汉</option><option>重庆</option><option>其他城市</option></select></label>
+          </div>
+          <button class="btn btn-primary btn-block calc-btn" id="valCalc">开始估值</button>
+          <p class="field-hint">估值基于示例车型指导价与折旧模型，仅供参考，实际成交价以检测报告与当地行情为准。</p>
+        </div>
+      </div>
+      <div class="panel tool-result-panel">
+        <div class="panel-head"><h3>估值结果</h3></div>
+        <div class="panel-body" id="valResult">
+          <div class="result-empty">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 17l5-5 4 3 6-7"/><path d="M15 8h4v4"/></svg>
+            <p>填写左侧信息，查看估值区间与相近车源</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" id="valComparePanel" style="display:none">
+      <div class="panel-head"><h3>在售相近车源 <span>与估值区间对照</span></h3></div>
+      <div class="panel-body"><div class="val-compare" id="valCompare"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 车贷计算器 ============ -->
+  <section class="tool-panel hide" id="panel-loan" data-panel="loan">
+    <div class="tools-cols">
+      <div class="panel tool-form-panel">
+        <div class="panel-head"><h3>贷款方案 <span>输入参数，实时试算</span></h3></div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <label class="field"><span>车价（万元）</span><input id="loanPrice" type="number" min="1" max="2000" step="0.01" value="20"></label>
+            <label class="field"><span>首付比例（%）</span><input id="loanDown" type="number" min="0" max="100" step="1" value="30"></label>
+            <label class="field"><span>年利率（%）</span><input id="loanRate" type="number" min="0" max="30" step="0.01" value="4.9"></label>
+            <label class="field"><span>贷款期限</span><select id="loanTerm"><option value="12">12 期（1 年）</option><option value="24">24 期（2 年）</option><option value="36" selected>36 期（3 年）</option><option value="48">48 期（4 年）</option><option value="60">60 期（5 年）</option></select></label>
+          </div>
+          <div class="field" style="margin-bottom:16px"><span>还款方式</span>
+            <div class="chip-group" id="loanMethods"><button class="chip on" data-method="equal">等额本息</button><button class="chip" data-method="principal">等额本金</button></div>
+          </div>
+          <button class="btn btn-primary btn-block calc-btn" id="loanCalc">计算月供</button>
+          <p class="field-hint">试算不含手续费、保险费与保证金，实际以金融机构合同为准。</p>
+        </div>
+      </div>
+      <div class="panel tool-result-panel">
+        <div class="panel-head"><h3>试算结果</h3></div>
+        <div class="panel-body" id="loanResult"></div>
+      </div>
+    </div>
+    <div class="panel" id="loanSchedulePanel" style="display:none">
+      <div class="panel-head"><h3>还款计划 <span id="scheduleMeta"></span></h3></div>
+      <div class="panel-body"><div class="table-scroll"><table class="data-table" id="loanSchedule"></table></div>
+        <button class="btn btn-ghost btn-sm" id="scheduleToggle" style="margin-top:12px">展开全部期数</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIN 解析 ============ -->
+  <section class="tool-panel hide" id="panel-vin" data-panel="vin">
+    <div class="tools-cols">
+      <div class="panel tool-form-panel">
+        <div class="panel-head"><h3>车架号 <span>17 位车辆识别代号</span></h3></div>
+        <div class="panel-body">
+          <label class="field"><span>输入 VIN</span><input id="vinInput" maxlength="17" placeholder="例如：LSVAA4188M2000001" autocomplete="off" spellcheck="false"></label>
+          <div class="vin-actions">
+            <button class="btn btn-primary" id="vinParse">解析车架号</button>
+            <button class="btn btn-ghost" id="vinDemo">填入示例</button>
+          </div>
+          <p class="field-hint">VIN 不含字母 I、O、Q。校验位为第 9 位，本工具会先验证其正确性。</p>
+          <div class="vin-note">
+            <b>说明</b>
+            <p>解析结果为演示数据：WMI 厂商对照表仅收录常见品牌，年份按 30 年循环推算。真实车辆信息需以官方登记与行驶证为准。</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel tool-result-panel">
+        <div class="panel-head"><h3>解析结果</h3></div>
+        <div class="panel-body" id="vinResult">
+          <div class="result-empty">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h3m4 0h3M7 14h10"/></svg>
+            <p>输入 17 位车架号，查看厂商、年份与校验结果</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" id="vinDetailPanel" style="display:none">
+      <div class="panel-head"><h3>逐位解读</h3></div>
+      <div class="panel-body"><div class="vin-cells" id="vinCells"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 保值率 ============ -->
+  <section class="tool-panel hide" id="panel-retention" data-panel="retention">
+    <div class="panel">
+      <div class="panel-head"><h3>三年保值率排行 <span>基于示例指导价与在售车源校准</span></h3></div>
+      <div class="panel-body">
+        <p class="field-hint" style="margin-bottom:16px">保值率 = 三年后预估成交价 ÷ 新车指导价。点击车型可直接带入估值器。</p>
+        <div class="ret-list" id="retList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汽车之家 · 站点全览</title>
+<style>
+  :root{
+    --red:#ff4a3a; --red-soft:rgba(255,74,58,.13); --ink:#efebe3; --ink2:#cdc7bd;
+    --ink3:#9a948a; --ink4:#7c776f; --line:#2d3137; --bg:#0c0e11; --radius:3px;
+    --gold:#caa45c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+  header{background:#12161b;border-bottom:1px solid var(--line)}
+  .head-inner{padding:30px 0 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink4);letter-spacing:.08em}
+  .brand i{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--red),#f06a2c);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:18px}
+  h1{margin:12px 0 6px;font-size:30px;letter-spacing:.5px;font-family:"Baskerville","Songti SC",Georgia,serif;font-weight:600}
+  .lead{margin:0;color:var(--ink3);font-size:14px;line-height:1.7}
+  .stats{display:flex;gap:26px;flex-wrap:wrap}
+  .stats div{text-align:right}
+  .stats b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stats span{font-size:12px;color:var(--ink4)}
+  .flow{background:#101318;border-bottom:1px solid var(--line);padding:18px 0}
+  .flow-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--ink3)}
+  .flow-row b{color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-weight:600}
+  .flow-row em{font-style:normal;color:var(--ink4)}
+  main{padding:8px 0 60px}
+  .group{margin-top:34px}
+  .group-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
+  .group-head h2{font-size:18px;margin:0;font-family:"Baskerville","Songti SC",Georgia,serif;font-weight:600}
+  .group-head span{font-size:12px;color:var(--ink4)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+  .card{background:#15181d;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.18s;display:block}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.45);border-color:rgba(202,164,92,.55)}
+  .shot{height:180px;overflow:hidden;background:#15181d;border-bottom:1px solid var(--line);position:relative}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .tag{position:absolute;left:10px;top:10px;background:rgba(22,24,29,.76);color:#fff;font-size:11px;padding:3px 8px;border-radius:5px}
+  .card-body{padding:13px 15px 15px}
+  .card-body h3{font-size:14px;margin:0 0 5px;display:flex;justify-content:space-between;align-items:center}
+  .card-body h3 small{font-size:11px;color:var(--red);font-weight:600}
+  .card-body p{margin:0;font-size:12px;color:var(--ink3);line-height:1.65;min-height:39px}
+  .card-body code{display:block;margin-top:10px;font-size:11px;color:var(--ink4);background:var(--bg);padding:5px 7px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mobile-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .mobile-grid .shot{height:340px}
+  .note{margin-top:34px;background:var(--red-soft);border:1px solid rgba(255,74,58,.3);border-radius:var(--radius);padding:16px 18px;font-size:13px;color:#ff8578;line-height:1.7}
+  footer{padding:22px 24px 40px;text-align:center;color:var(--ink4);font-size:12px}
+  @media(max-width:700px){.wrap{padding:0 16px}.head-inner{padding:24px 0 20px}h1{font-size:24px}.stats{gap:16px}.stats b{font-size:19px}.shot{height:156px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head-inner">
+    <div>
+      <div class="brand"><i>车</i> AUTOHOME · 演示站点全览</div>
+      <h1>整个网站长什么样</h1>
+      <p class="lead">收藏级车库风格：深色石墨底、铜金与赛道红、衬线大标题。以全球跑车与古董车技术社区为核心，也保留二手车交易。下面每张图都是真实首屏截图，点击即可进入。</p>
+    </div>
+    <div class="stats">
+      <div><b>14</b><span>页面</span></div>
+      <div><b>16</b><span>技术话题</span></div>
+      <div><b>10</b><span>技术档案</span></div>
+      <div><b>46</b><span>典藏名车</span></div>
+      <div><b>18</b><span>二手车源</span></div>
+    </div>
+  </div>
+  <div class="flow"><div class="wrap flow-row">
+    <b>首页</b><em>→</em><b>全球典藏</b><em>→</em><b>超跑天梯</b><em>→</em><b>技术社区</b><em>→</em><b>技术档案</b><em>→</em><b>二手车</b><em>→</em><b>购车工具</b>
+  </div></div>
+</header>
+<main class="wrap">
+
+  <section class="group">
+    <div class="group-head"><h2>01 · 首页与在售车型</h2><span>深色收藏级门户首页，车型库支持多维筛选与对比</span></div>
+    <div class="grid">
+      <a class="card" href="index.html"><div class="shot"><img src=".preview/home.png" alt="首页"><span class="tag">门户首页</span></div><div class="card-body"><h3>首页 <small>枢纽</small></h3><p>轮播焦点、快速找车、销量榜、品牌馆、热门车型、典藏入口、资讯与购车工具。</p><code>index.html</code></div></a>
+      <a class="card" href="cars.html"><div class="shot"><img src=".preview/cars.png" alt="车型库"><span class="tag">筛选列表</span></div><div class="card-body"><h3>车型库 <small>30 款</small></h3><p>品牌/价格/级别/能源筛选，5 种排序，网格与列表切换，最多 3 款并排对比。</p><code>cars.html</code></div></a>
+      <a class="card" href="car.html?id=han-dmi"><div class="shot"><img src=".preview/car.png" alt="车型详情"><span class="tag">详情</span></div><div class="card-body"><h3>车型详情 <small>画廊+询价</small></h3><p>五图画廊、版本报价、参数配置、口碑评分、同级竞品、询价表单与吸底操作条。</p><code>car.html?id=han-dmi</code></div></a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><h2>02 · 全球典藏</h2><span>古董车与超跑各自成馆，共用藏品详情页</span></div>
+    <div class="grid">
+      <a class="card" href="classic.html"><div class="shot"><img src=".preview/classic.png" alt="古董车"><span class="tag">1930—1970</span></div><div class="card-body"><h3>全球古董车 <small>14 台</small></h3><p>深色典藏风格展厅，按产地与年代筛选，按拍卖参考价、年份、产量排序。</p><code>classic.html</code></div></a>
+      <a class="card" href="supercar.html"><div class="shot"><img src=".preview/supercar.png" alt="超跑"><span class="tag">性能天梯</span></div><div class="card-body"><h3>全球超跑 <small>14 台</small></h3><p>hypercar 卡片墙与零百加速 TOP6 榜单，红色价格强调收藏级定位。</p><code>supercar.html</code></div></a>
+      <a class="card" href="legend.html?type=classic&id=c2"><div class="shot"><img src=".preview/legend.png" alt="藏品详情"><span class="tag">故事+档案</span></div><div class="card-body"><h3>藏品详情 <small>双类型</small></h3><p>车型故事、核心参数格、拍卖参考价、完整规格表与同类藏品推荐。</p><code>legend.html?type=classic&id=c2</code></div></a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><h2>03 · 二手车市场</h2><span>车源筛选 + 车况报告 + 预约看车</span></div>
+    <div class="grid">
+      <a class="card" href="used.html"><div class="shot"><img src=".preview/used.png" alt="二手车"><span class="tag">18 台车源</span></div><div class="card-body"><h3>二手车市场 <small>7 维筛选</small></h3><p>品牌、价格、年份、里程、城市、车况、官方认证筛选，折扣标签与排序。</p><code>used.html</code></div></a>
+      <a class="card" href="used-detail.html?id=u1"><div class="shot"><img src=".preview/used-detail.png" alt="二手车详情"><span class="tag">车况报告</span></div><div class="card-body"><h3>车况详情 <small>透明化</small></h3><p>外观/内饰/机械评分、较新车折扣、车辆参数、预约看车表单与相似车源。</p><code>used-detail.html?id=u1</code></div></a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><h2>04 · 技术社区与资讯</h2><span>技术讨论 / 话题详情 / 技术档案库 / 资讯阅读</span></div>
+    <div class="grid">
+      <a class="card" href="community.html"><div class="shot"><img src=".preview/community.png" alt="技术社区"><span class="tag">可发帖</span></div><div class="card-body"><h3>技术社区 <small>16 话题</small></h3><p>发动机、底盘、材料、修复工艺与赛事档案的深度讨论，支持发帖、搜索与排序。</p><code>community.html</code></div></a>
+      <a class="card" href="topic.html?id=t1"><div class="shot"><img src=".preview/topic.png" alt="话题详情"><span class="tag">点赞+回复</span></div><div class="card-body"><h3>话题详情 <small>楼层制</small></h3><p>正文与标签、相关藏品直链、点赞、楼层回复，数据保存在浏览器本地。</p><code>topic.html?id=t1</code></div></a>
+      <a class="card" href="research.html"><div class="shot"><img src=".preview/research.png" alt="技术档案库"><span class="tag">10 篇档案</span></div><div class="card-body"><h3>技术档案库 <small>专题</small></h3><p>250 GTO、917、迈凯伦 F1、Miura、单体壳等档案，按类型/年代/产地三维筛选。</p><code>research.html</code></div></a>
+      <a class="card" href="news.html"><div class="shot"><img src=".preview/news.png" alt="资讯"><span class="tag">分类阅读</span></div><div class="card-body"><h3>资讯列表 <small>6 篇</small></h3><p>行业、导购、技术、用车分类，封面带年代/主题水印，右侧热门阅读与销量榜。</p><code>news.html</code></div></a>
+      <a class="card" href="article.html?id=n1"><div class="shot"><img src=".preview/article.png" alt="文章"><span class="tag">正文</span></div><div class="card-body"><h3>资讯正文 <small>数据图块</small></h3><p>导语、正文、关键数据图块、标签、相关阅读，页面宽度适合长文阅读。</p><code>article.html?id=n1</code></div></a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><h2>05 · 购车工具箱</h2><span>四个工具都能真正计算，不是占位按钮</span></div>
+    <div class="grid">
+      <a class="card" href="tools.html"><div class="shot"><img src=".preview/tools.png" alt="购车工具"><span class="tag">4 合 1</span></div><div class="card-body"><h3>购车工具箱 <small>估值默认页</small></h3><p>二手车估值、车贷计算、VIN 解析、三年保值率排行，支持 URL 参数预填。</p><code>tools.html</code></div></a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><h2>06 · 手机端</h2><span>响应式断点 1080 / 820 / 560，窄屏单列无横向溢出</span></div>
+    <div class="grid mobile-grid">
+      <a class="card" href="index.html"><div class="shot"><img src=".preview/mobile-home.png" alt="手机首页"><span class="tag">390px</span></div><div class="card-body"><h3>手机首页</h3><p>顶部两行导航与搜索，轮播、找车卡片和品牌墙按单列/双列自适应。</p><code>index.html</code></div></a>
+      <a class="card" href="community.html"><div class="shot"><img src=".preview/mobile-community.png" alt="手机社区"><span class="tag">390px</span></div><div class="card-body"><h3>手机社区</h3><p>分类标签换行，话题卡片单列，右侧栏自动落到主体下方。</p><code>community.html</code></div></a>
+    </div>
+  </section>
+
+  <div class="note">说明：所有车辆插画为内联 SVG，无外部图片依赖，断网也能完整显示。古董车拍卖价、超跑性能、二手车车况、估值与保值率均为演示数据；社区发帖/回复/点赞保存在当前浏览器 localStorage，不上传服务器。</div>
+</main>
+<footer>汽车之家演示站 · 站点全览 · 16 张真实截图</footer>
+</body>
+</html>

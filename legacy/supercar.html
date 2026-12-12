@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球超跑天梯榜 - 汽车之家</title>
+<meta name="description" content="全球 hypercar 性能天梯：零百加速、功率、极速与限量数量多维对比。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d81e06'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white'>车</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collector.css">
+</head>
+<body data-page="supercar">
+<div id="siteHeader"></div>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="legend-hero hero-super">
+        <div class="eyebrow">HYPERCAR RANKING · 0-100 KM/H</div>
+        <h1 id="lgHeroTitle"></h1>
+        <p id="lgHeroDesc"></p>
+        <div class="stats" id="lgStats"></div>
+        <div class="hero-art" id="lgHeroArt"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>性能天梯</h2>
+          <div class="sub" id="lgCount"></div>
+        </div>
+        <span style="font-size:12px;color:#9aa1ac">数据为厂商公布值，实测因路况而异</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group"><span class="lbl">产地</span><span id="fCountries"></span></div>
+        <div class="filter-group"><span class="lbl">动力</span><span id="fEnergies"></span></div>
+        <div class="filter-group"><span class="lbl">排序</span><span class="sorts" id="lgSorts"></span></div>
+        <button class="btn btn-ghost btn-sm" id="lgReset" style="margin-left:auto">重置筛选</button>
+      </div>
+
+      <div class="legend-grid" id="legendGrid"></div>
+
+      <div class="section-head" style="margin:36px 0 14px">
+        <div><h2 style="font-size:20px">零百加速 TOP 6</h2><div class="sub">以官方 0-100km/h 成绩排序</div></div>
+      </div>
+      <div class="panel" style="margin-bottom:0">
+        <div style="overflow-x:auto">
+          <table class="rank-table" id="superRank"></table>
+        </div>
+      </div>
+
+      <div class="legend-note" style="margin:24px 0 0">
+        本榜单为演示项目：功率、加速、极速与参考价均为示例数据，仅用于产品演示；实际性能请以厂商官方公布及专业媒体实测为准。
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
