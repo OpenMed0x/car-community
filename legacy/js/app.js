@@ -1,5 +1,5 @@
 /* =========================================================
-   汽车之家 · 交互与渲染
+   汽车仓库 · 交互与渲染
    ========================================================= */
 (function () {
   'use strict';
@@ -265,7 +265,7 @@
       '<header class="header"><div class="wrap header-main">' +
       '<a class="logo" href="index.html"><span class="logo-mark">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18l-1.6-4.2A2 2 0 0017.5 7.5h-11A2 2 0 004.6 8.8L3 13z"/><path d="M3 13v4h2.5m13.5 0H6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>' +
-      '</span><span class="logo-text"><b>汽车之家</b><span>Autohome Club</span></span></a>' +
+      '</span><span class="logo-text"><b>汽车仓库</b><span>Motor Depot</span></span></a>' +
       '<nav class="nav">' + NAV.map(function (n) {
         var navKey = page === 'legend'
           ? (new URLSearchParams(location.search).get('type') === 'super' ? 'supercar' : 'classic')
@@ -304,14 +304,14 @@
       '<footer class="footer"><div class="wrap">' +
       '<div class="footer-cols">' +
       '<div><div class="brand-line"><span class="logo-mark" style="width:32px;height:32px;border-radius:9px">' +
-      '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18l-1.6-4.2A2 2 0 0017.5 7.5h-11A2 2 0 004.6 8.8L3 13z"/><path d="M3 13v4h2.5m13.5 0H6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><b>汽车之家</b></div>' +
+      '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18l-1.6-4.2A2 2 0 0017.5 7.5h-11A2 2 0 004.6 8.8L3 13z"/><path d="M3 13v4h2.5m13.5 0H6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><b>汽车仓库</b></div>' +
       '<p class="desc">全球跑车与古董车技术社区：读技术档案、聊结构工艺、看藏品，也提供在售车型与认证二手车信息。本站为演示项目，数据均为示例内容。</p></div>' +
       '<div><h5>选车</h5><a href="cars.html">车型大全</a><a href="cars.html?level=SUV">SUV 专区</a><a href="cars.html?energy=纯电">新能源</a><a href="cars.html?sort=price-asc">10 万以下</a></div>' +
       '<div><h5>典藏 / 社区</h5><a href="classic.html">全球古董车</a><a href="supercar.html">超跑天梯榜</a><a href="community.html">技术社区</a><a href="used.html">二手车市场</a></div>' +
       '<div><h5>内容</h5><a href="news.html">最新资讯</a><a href="news.html?cat=导购">购车导购</a><a href="news.html?cat=技术">技术解析</a><a href="news.html?cat=用车">用车养车</a></div>' +
       '<div><h5>服务</h5><a href="javascript:;" data-login>在线询价</a><a href="javascript:;" data-login>预约试驾</a><a href="tools.html">购车工具箱</a><a href="tools.html?tab=value">二手车估值</a></div>' +
       '</div>' +
-      '<div class="footer-bottom"><span>© 2026 汽车之家演示站 · 仅供学习与产品演示使用</span><span>京 ICP 备 00000000 号 · 数据示例</span></div>' +
+      '<div class="footer-bottom"><span>© 2026 汽车仓库演示站 · 仅供学习与产品演示使用</span><span>京 ICP 备 00000000 号 · 数据示例</span></div>' +
       '</div></footer>';
     $$('[data-login]', host).forEach(function (a) {
       a.addEventListener('click', function () { toast('演示站点：该功能暂未接入'); });
@@ -680,7 +680,7 @@
     var isSuper = qs.get('type') === 'super';
     var id = qs.get('id') || (isSuper ? 's1' : 'c2');
     var x = isSuper ? (AH.getSuper(id) || AH.supercars[0]) : (AH.getClassic(id) || AH.classics[0]);
-    document.title = x.name + ' - ' + (isSuper ? '全球超跑' : '全球古董车') + ' - 汽车之家';
+    document.title = x.name + ' - ' + (isSuper ? '全球超跑' : '全球古董车') + ' - 汽车仓库';
     var angles = [150, 200, 120, 260, 170, 310];
     var gallery = angles.map(function (a) { return mediaStyle(x.color, a); });
 
@@ -918,7 +918,7 @@
     var id = new URLSearchParams(location.search).get('id') || AH.models[0].id;
     var m = AH.getModel(id) || AH.models[0];
     var b = AH.getBrand(m.brand);
-    document.title = m.full + ' 报价_参数配置_口碑 - 汽车之家';
+    document.title = m.full + ' 报价_参数配置_口碑 - 汽车仓库';
 
     var angles = [150, 200, 120, 260, 170];
     var gal = angles.map(function (a) { return mediaStyle(m.color, a); });
@@ -1105,7 +1105,7 @@
   function initArticle() {
     var id = new URLSearchParams(location.search).get('id') || AH.news[0].id;
     var n = AH.news.filter(function (x) { return x.id === id; })[0] || AH.news[0];
-    document.title = n.title + ' - 汽车之家';
+    document.title = n.title + ' - 汽车仓库';
     var related = AH.news.filter(function (x) { return x.id !== n.id; }).slice(0, 3);
 
     var body = n.body.map(function (p, i) {
@@ -1267,7 +1267,7 @@
     var u = AH.getUsed(id) || AH.usedCars[0];
     var m = AH.getModel(u.modelId) || AH.models[0];
     var sp = specsFor(m);
-    document.title = u.title + ' 二手车 - 汽车之家';
+    document.title = u.title + ' 二手车 - 汽车仓库';
     var save = Math.round((1 - u.price / u.newPrice) * 100);
 
     var angles = [150, 200, 120, 260, 170, 310];

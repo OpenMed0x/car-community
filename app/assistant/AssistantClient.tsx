@@ -267,7 +267,7 @@ export default function AssistantClient() {
       JSON.stringify(
         {
           mcpServers: {
-            'crankcase': {
+            'motor-depot': {
               command: 'node',
               args: ['<项目绝对路径>/mcp/server.mjs'],
               env: { BASE_URL: 'http://127.0.0.1:3000' }

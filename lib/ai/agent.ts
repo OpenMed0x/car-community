@@ -11,7 +11,7 @@ import { formatHits, searchFacts, type Hit } from './memory';
 import { classics, models, supercars } from '@/lib/data';
 import type { Genome } from './rsi';
 
-export const BASE_SYSTEM = `你是「曲轴箱 · CRANKCASE」的 AI 汽车助手，运行在本地 qwen3.5 上，服务全球跑车与古董车技术发烧友。
+export const BASE_SYSTEM = `你是「汽车仓库 · MOTOR DEPOT」的 AI 汽车助手，运行在本地 qwen3.5 上，服务全球跑车与古董车技术发烧友。
 
 工作准则：
 1. 站内数据（车型、价格、参数、二手车、藏品、社区话题、技术档案）必须通过工具获取，禁止凭记忆编造数字。价格单位是万元。

@@ -79,8 +79,8 @@ export default function SiteHeader() {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2.3" /><path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7" /></svg>
             </span>
             <span className="logo-text">
-              <b>曲轴箱</b>
-              <span>CRANKCASE</span>
+              <b>汽车仓库</b>
+              <span>MOTOR DEPOT</span>
             </span>
           </Link>
 

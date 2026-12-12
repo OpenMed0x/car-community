@@ -23,8 +23,8 @@ async function loadTools() {
 }
 
 const server = new Server(
-  { name: 'crankcase', version: '1.0.0' },
-  { capabilities: { tools: {} }, instructions: '汽车之家 · 全球跑车与古董车技术社区的本地工具集：车型、藏品、二手车、估值、车贷、VIN、保值率、技术档案、记忆与沙箱计算。' }
+  { name: 'motor-depot', version: '1.0.0' },
+  { capabilities: { tools: {} }, instructions: '汽车仓库 · 全球跑车与古董车技术社区的本地工具集：车型、藏品、二手车、估值、车贷、VIN、保值率、技术档案、记忆与沙箱计算。' }
 );
 
 server.setRequestHandler(ListToolsRequestSchema, async () => {
@@ -63,4 +63,4 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
 
 const transport = new StdioServerTransport();
 await server.connect(transport);
-console.error(`[crankcase-mcp] 已连接 stdio，工具来自 ${BASE}`);
+console.error(`[motor-depot-mcp] 已连接 stdio，工具来自 ${BASE}`);

@@ -18,7 +18,7 @@ export default function SiteFooter() {
               <span className="logo-mark" style={{ width: 32, height: 32, borderRadius: 0 }}>
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2.3" /><path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7" /></svg>
               </span>
-              <b>曲轴箱</b>
+              <b>汽车仓库</b>
             </div>
             <p className="desc">
               全球跑车与古董车技术社区：读技术档案、聊结构工艺、看藏品，也提供在售车型与认证二手车信息。本站为演示项目，数据均为示例内容。
@@ -58,7 +58,7 @@ export default function SiteFooter() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 CRANKCASE 曲轴箱 · 演示项目，数据均为示例</span>
+          <span>© 2026 MOTOR DEPOT 汽车仓库 · 演示项目，数据均为示例</span>
           <span>京 ICP 备 00000000 号 · 数据示例</span>
         </div>
       </div>

@@ -1,5 +1,5 @@
 /* =========================================================
-   汽车之家 · 数据层
+   汽车仓库 · 数据层
    所有车型 / 品牌 / 资讯 / 口碑数据集中在此，页面只做渲染
    ========================================================= */
 
@@ -69,7 +69,7 @@ AH.trimNames = [
 
 AH.news = [
   {
-    id: 'n1', cat: '行业', hot: true, date: '2026-12-10', author: '汽车之家 · 行业组', read: 128400,
+    id: 'n1', cat: '行业', hot: true, date: '2026-12-10', author: '汽车仓库 · 行业组', read: 128400,
     title: '11 月新能源渗透率突破 58%，插混增速首次超过纯电',
     summary: '乘联会最新数据显示，11 月国内新能源乘用车零售量达 132 万辆，渗透率升至 58.3%，其中插混与增程车型同比增长 41%，成为增长主引擎。',
     cover: 'linear-gradient(135deg,#25489b,#0a6c74)',
@@ -81,7 +81,7 @@ AH.news = [
     ]
   },
   {
-    id: 'n2', cat: '新车', hot: true, date: '2026-12-09', author: '汽车之家 · 新车组', read: 96500,
+    id: 'n2', cat: '新车', hot: true, date: '2026-12-09', author: '汽车仓库 · 新车组', read: 96500,
     title: '2027 款比亚迪汉 DM-i 实车曝光：续航 2000km，内饰大改',
     summary: '新款汉 DM-i 换装第五代 DM 系统，亏电油耗降至 3.8L/100km，综合续航突破 2000km，并首次引入三联屏座舱。',
     cover: 'linear-gradient(135deg,#2f5ee0,#0f4fa8)',
@@ -93,7 +93,7 @@ AH.news = [
     ]
   },
   {
-    id: 'n3', cat: '导购', hot: false, date: '2026-12-09', author: '汽车之家 · 导购组', read: 74200,
+    id: 'n3', cat: '导购', hot: false, date: '2026-12-09', author: '汽车仓库 · 导购组', read: 74200,
     title: '20 万级家用 SUV 怎么选？四款热门车型横向对比',
     summary: '宋PLUS DM-i、问界 M7、小鹏 G6、途观 L，从空间、能耗、智驾、保值率四个维度给出选购建议。',
     cover: 'linear-gradient(135deg,#0a6c74,#25489b)',
@@ -106,7 +106,7 @@ AH.news = [
     ]
   },
   {
-    id: 'n4', cat: '技术', hot: false, date: '2026-12-08', author: '汽车之家 · 技术组', read: 58900,
+    id: 'n4', cat: '技术', hot: false, date: '2026-12-08', author: '汽车仓库 · 技术组', read: 58900,
     title: '800V 高压平台普及加速，充电 10 分钟补能 400km 成标配',
     summary: '2026 年上市的新车型中，超过 30 款搭载 800V 架构，超充网络建设进入白热化阶段。',
     cover: 'linear-gradient(135deg,#5b3cc4,#25489b)',
@@ -118,7 +118,7 @@ AH.news = [
     ]
   },
   {
-    id: 'n5', cat: '用车', hot: false, date: '2026-12-07', author: '汽车之家 · 用车组', read: 43600,
+    id: 'n5', cat: '用车', hot: false, date: '2026-12-07', author: '汽车仓库 · 用车组', read: 43600,
     title: '冬季续航打几折？8 款纯电车型 -10℃ 实测榜单',
     summary: '我们在张家口对 8 款热门纯电车型进行了低温续航测试，最好成绩达成率 71.3%，最差仅 52.8%。',
     cover: 'linear-gradient(135deg,#00a0a8,#0a6c74)',
@@ -130,7 +130,7 @@ AH.news = [
     ]
   },
   {
-    id: 'n6', cat: '行业', hot: false, date: '2026-12-06', author: '汽车之家 · 行业组', read: 39100,
+    id: 'n6', cat: '行业', hot: false, date: '2026-12-06', author: '汽车仓库 · 行业组', read: 39100,
     title: '价格战降温？多家车企宣布 2027 年起收缩终端优惠',
     summary: '在经历连续三年的高强度价格竞争后，部分头部品牌开始调整策略，转向价值竞争与渠道效率提升。',
     cover: 'linear-gradient(135deg,#c8102e,#8f0c26)',

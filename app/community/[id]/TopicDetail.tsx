@@ -25,7 +25,7 @@ export default function TopicDetail({ id }: { id: string }) {
   /* 浏览器本地新建的话题没有构建期 metadata，这里补上标签页标题 */
   useEffect(() => {
     if (!topic) return;
-    document.title = `${topic.title} · 曲轴箱`;
+    document.title = `${topic.title} · 汽车仓库`;
   }, [topic]);
 
   if (!topic) {
